@@ -18,6 +18,7 @@
 #include "AscensionVenomancerVenomPayloads.h"
 #include "AscensionTinkerCombatSymbiosis.h"
 
+void AddRealmsScripts();
 void AddAscensionCompatScripts();
 void AddAscensionTravelPermitScripts();
 void AddSC_AscensionRulesets();
@@ -531,6 +532,7 @@ void AddSC_XPHotspots();
 
 void AddCoAScripts()
 {
+    AddRealmsScripts();
     AddSC_CoADungeonLoot();
     AddAscensionStockCoefficientScripts();
     AddAscensionScalingBaseScripts();
