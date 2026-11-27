@@ -594,7 +594,7 @@ EBON_PLAGUE_BRANCH = ("src/server/game/Spells/Auras/SpellAuras.cpp",
 TALENT_COPY_SITES = {
     "src/server/game/Spells/Auras/SpellAuras.cpp": [
         "if (!player->HasSpellCooldown(GetId()))",
-        "switch (sSpellMgr->GetSpellTwinSource(GetId()) == 19574 ? 19574 : GetId())",
+        "switch (sSpellMgr->GetSpellTwinSource(GetId()) == 19574 ? 19574 : GetSpellInfo()->StockId())",
         "owner->HasAuraOrTwin(34692)", "sSpellMgr->GetSpellTwinFor(34471, GetId())"],
     "src/server/game/Spells/Auras/SpellAuraEffects.cpp": [
         "player->HasTalentOrTwin(63410, player->GetActiveSpec())",
@@ -603,14 +603,14 @@ TALENT_COPY_SITES = {
         "sSpellMgr->GetSpellTwinFor(60096, GetId())", "sSpellMgr->GetSpellTwinFor(60097, GetId())"],
     "src/server/game/Entities/Unit/Unit.cpp": [
         "GetAuraEffectOfRankedSpellOrTwin(49036, EFFECT_0)", "ToPlayer()->HasSpellOrTwin(53583)",
-        "switch (sSpellMgr->GetSpellTwinSource(spellInfo->Id) == 54428 ? 54428 : spellInfo->Id)"],
+        "switch (sSpellMgr->GetSpellTwinSource(spellInfo->Id) == 54428 ? 54428 : spellInfo->StockId())"],
     "src/server/game/Spells/SpellEffects.cpp": [
         "sSpellMgr->GetSpellTwinSource(aurEff->GetId()) == 54037 ? 4 : 8",
-        "switch (sSpellMgr->GetSpellTwinSource(m_spellInfo->Id) == 53385 ? 53385 : m_spellInfo->Id)"],
+        "switch (sSpellMgr->GetSpellTwinSource(m_spellInfo->Id) == 53385 ? 53385 : m_spellInfo->StockId())"],
     "src/server/game/Spells/Spell.cpp": [
         "sSpellMgr->GetSpellTwinSource(m_spellInfo->Id) == 19574)",
         "sSpellMgr->GetSpellTwinSource(m_spellInfo->Id) == 33206 && !m_caster->HasAuraOrTwin(63248)"],
-    "src/server/game/Spells/SpellInfo.cpp": ["switch (sSpellMgr->GetSpellTwinSource(Id) == 19574 ? 19574 : Id)"],
+    "src/server/game/Spells/SpellInfo.cpp": ["switch (sSpellMgr->GetSpellTwinSource(Id) == 19574 ? 19574 : StockId())"],
 }
 
 

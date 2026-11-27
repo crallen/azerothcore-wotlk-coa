@@ -3139,7 +3139,8 @@ SpellMissInfo Spell::DoSpellHitOnUnit(Unit* unit, uint32 effectMask, bool scaleA
                 return SPELL_MISS_EVADE;
         }
 
-        if (m_caster->_IsValidAttackTarget(unit, m_spellInfo) && /*Intervene Trigger*/ m_spellInfo->Id != 59667)
+        // wow-realms: copy binding
+        if (m_caster->_IsValidAttackTarget(unit, m_spellInfo) && /*Intervene Trigger*/ m_spellInfo->StockId() != 59667)
         {
             unit->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_HITBYSPELL);
             if (m_caster->IsPlayer() && !m_spellInfo->IsPositive())
@@ -3608,7 +3609,8 @@ SpellCastResult Spell::prepare(SpellCastTargets const* targets, AuraEffect const
     //Prevent casting at cast another spell (ServerSide check)
     if (!HasTriggeredCastFlag(TRIGGERED_IGNORE_CAST_IN_PROGRESS) &&
         !m_caster->CanCastDuringChannel(m_spellInfo) &&
-        m_caster->IsNonMeleeSpellCast(false, true, true, m_spellInfo->Id == 75) && m_cast_count)
+        // wow-realms: copy binding
+        m_caster->IsNonMeleeSpellCast(false, true, true, m_spellInfo->StockId() == 75) && m_cast_count)
     {
         SendCastResult(SPELL_FAILED_SPELL_IN_PROGRESS);
         finish(false);
@@ -3773,8 +3775,10 @@ SpellCastResult Spell::prepare(SpellCastTargets const* targets, AuraEffect const
                 exceptSpellId = 803212;
             }
 
-            m_caster->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_CAST, exceptSpellId, m_spellInfo->Id == 75, m_spellInfo);
-            m_caster->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_SPELL_ATTACK, exceptSpellId, m_spellInfo->Id == 75, m_spellInfo);
+            // wow-realms: copy binding
+            m_caster->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_CAST, exceptSpellId, m_spellInfo->StockId() == 75, m_spellInfo);
+            // wow-realms: copy binding
+            m_caster->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_SPELL_ATTACK, exceptSpellId, m_spellInfo->StockId() == 75, m_spellInfo);
         }
 
         m_caster->SetCurrentCastedSpell(this);
@@ -6466,7 +6470,7 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
                     if (m_caster->HasUnitState(UNIT_STATE_ROOT))
                     {
                         // Exception for Master's Call
-                        if (m_spellInfo->Id != 54216)
+                        if (m_spellInfo->StockId() != 54216) // wow-realms: copy binding
                         {
                             return SPELL_FAILED_ROOTED;
                         }
@@ -6564,7 +6568,7 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
                             return SPELL_FAILED_ALREADY_OPEN;
                         }
                     }
-                    if (m_spellInfo->Id != 1842 || (m_targets.GetGOTarget() &&
+                    if (m_spellInfo->StockId() != 1842 || (m_targets.GetGOTarget() && // wow-realms: copy binding
                                                     m_targets.GetGOTarget()->GetGOInfo()->type != GAMEOBJECT_TYPE_TRAP))
                     {
                         if (m_targets.GetGOTarget() && m_targets.GetGOTarget()->GetEntry() == 179697)
@@ -7153,7 +7157,8 @@ SpellCastResult Spell::CheckCasterAuras(bool preventionOnly) const
         }
         // immune movement impairment and loss of control
         //         PVP trinket                   Ascension PVP trinket            EMFH                   TOC PVP trinket               Bullheaded                  Bestial Wrath             // Beath Within         // Medalion of Immunity
-        if (m_spellInfo->Id == 42292 || m_spellInfo->Id == 1142292 || m_spellInfo->Id == 59752 || m_spellInfo->Id == 65547 || m_spellInfo->Id == 53490 || m_spellInfo->Id == 19574 || m_spellInfo->Id == 34471 || m_spellInfo->Id == 46227 ||
+        // wow-realms: copy binding
+        if (m_spellInfo->StockId() == 42292 || m_spellInfo->Id == 1142292 || m_spellInfo->StockId() == 59752 || m_spellInfo->Id == 65547 || m_spellInfo->StockId() == 53490 || m_spellInfo->Id == 19574 || m_spellInfo->StockId() == 34471 || m_spellInfo->Id == 46227 ||
             sSpellMgr->GetSpellTwinSource(m_spellInfo->Id) == 19574)
             mechanic_immune = IMMUNE_TO_MOVEMENT_IMPAIRMENT_AND_LOSS_CONTROL_MASK;
     }
